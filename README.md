@@ -57,23 +57,6 @@ online-carpooling-system/
 - `UserController`: administrator user management.
 - `ApiController`: JSON live-trip search endpoint.
 
-### MVC correction made after comparing the eight supplied notes (Days 3–10)
-
-The Day 8 lecture defines Models as data access/persistence, Services/Validators as reusable business rules, Controllers as request coordinators, Views as presentation-only, and Support as shared infrastructure. The booking inventory transaction previously sat inside `Models/Booking.php`, mixing business orchestration with persistence. It has now been moved to `Services/BookingService.php`. The Booking model now contains data-access methods; Trip model exposes persistence methods used by the service; BookingController coordinates HTTP input, validation, service calls and redirects.
-
-| Supplied note | Expected concept | Current project mapping | Review |
-|---|---|---|---|
-| Day 3 | DHTML, DOM CRUD, events, event delegation, modals | `public/assets/app.js`, interactive live trip results and form events | Partial: no full client-only modal CRUD workflow; server-backed CRUD is implemented in later days |
-| Day 4 | PHP request/response, GET/POST, server validation, sessions, includes | `public/index.php`, controllers, `Support/helpers.php`, PHP sessions | Covered |
-| Day 5 | ER model, PK/FK, normalization, PDO connection | `database/schema.sql`, four relational tables, `Support/Database.php` | Covered; schema is a practical 3NF design for the required entities |
-| Day 6 | SQL CRUD, SELECT/WHERE/JOIN, PDO prepared statements | `src/Models/*.php` | Covered |
-| Day 7 | Full CRUD, server validation, PRG, flash, safe POST deletion | Feature controllers, models, CSRF helpers, `tests/test-plan.md` | Covered in design; verify every flow against the test plan |
-| Day 8 | Three tiers, MVC boundaries, services, front controller, namespaces/autoloading | `public/index.php`, `src/Controllers`, `Models`, `Services`, `Views`, `Support` | Corrected: booking business transaction is now in `BookingService`, not the model |
-| Day 9 | JSON API, Fetch, async/await, debounce, cancellation, loading/error states | `ApiController`, `Trip::search`, `public/assets/app.js` | Covered for live search; API is a focused read/search endpoint |
-| Day 10 | Integrated multi-tier app, security, tests, errors, deployment | `tests/test-plan.md`, config template, error logging, README | Planned/documented; runtime DB/browser testing and evidence still required |
-
-**Important accuracy note:** This is not a claim that every Day 3 exercise is reproduced literally. The eight notes describe a staged progression; the final server-backed project keeps the useful DOM and Fetch techniques while implementing persistent CRUD through PHP/MySQL. The manual test plan lists expected outcomes, not tests already executed.
-
 ## 4. Database design and relationships
 
 - `users.user_id` is the PK. A user can own many trips and make many bookings.

@@ -1,0 +1,1 @@
+<section class="page-heading"><span class="eyebrow">REQUEST UNAVAILABLE</span><h1>Something needs attention</h1><p><?= e($message??'The requested page could not be loaded.') ?></p><a class="btn primary" href="<?= e(url('home')) ?>">Return home</a></section>

@@ -1,0 +1,7 @@
+2026-12-08T17:12:04+01:00 PDOException: SQLSTATE[HY000] [1049] Unknown database 'online_carpooling_system' in C:\xampp\htdocs\online-carpooling-system\src\Support\Database.php:8
+Stack trace:
+#0 C:\xampp\htdocs\online-carpooling-system\src\Support\Database.php(8): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\online-carpooling-system\src\Models\BaseModel.php(4): App\Support\Database::connection()
+#2 C:\xampp\htdocs\online-carpooling-system\src\Controllers\HomeController.php(10): App\Models\BaseModel->__construct()
+#3 C:\xampp\htdocs\online-carpooling-system\public\index.php(45): App\Controllers\HomeController->__construct()
+#4 {main}

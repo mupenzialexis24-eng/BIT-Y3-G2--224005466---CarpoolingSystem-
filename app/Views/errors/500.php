@@ -1,0 +1,1 @@
+<section class="empty-state"><p class="eyebrow">SERVER ERROR</p><h1>Something went wrong</h1><p>We could not complete that request. Please try again. The technical details have been saved in the private application log.</p><a class="btn primary" href="<?= e(app_url('home')) ?>">Return home</a></section>
